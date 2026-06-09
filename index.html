@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday! 🤍</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Calibri;
+            background: linear-gradient(135deg, #ffb6d9, #ffd6ec);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .envelope {
+            width: 200px;
+            height: 120px;
+            background: #FFEFF1;
+            position: relative;
+            cursor: pointer;
+            border-radius: 10px;
+            perspective: 800px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 60px solid #dfe5e7;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 3;
+        }
+
+        .letter {
+            position: absolute;
+            top: 40px;
+            left: 80px;
+            font-size: 40px;
+            z-index: 5;
+            transition: transform 0.7s ease;
+        }
+
+        .clickText {
+            margin-top: 30px;
+            color: #ff2a8a;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .card {
+            background: floralwhite;
+            padding: 40px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+            border-left: #ff2a8a dotted 4px;
+            border-right: #ff2a8a dotted 6px ;
+        }
+
+        h1 {
+            color: #ff4fa3;
+        }
+
+
+        .photo {
+            width: 220px;
+            border-radius: 15px;
+            border: #ff4fa3 dotted 4px;
+            margin: 15px 0;
+            box-shadow: #ff2a8a 0px 3px 7px;
+            display: inline-block;
+        }
+
+        #hbd {
+            background: url("hbd.png") no-repeat center center;
+            background-size: cover;
+            width: 100%;
+            height: 200px;
+            margin: 0;
+        }
+
+        h2 {
+            font-family: 'Lucinda Handwriting', 'Comic Sans MS', cursive;
+            color: white;
+            margin-top: 0px;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-shadow: #8d034d 0px 4px 7px;
+        }
+
+
+        .love {
+            color: #ff4fa3;
+            font-weight: bold;
+        }
+
+        .hearts span {
+            position: absolute;
+            color: #ffd6ec;
+            top: -50px;
+            font-size: 25px;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(110vh);
+            }
+            100% {
+                transform: translateY(-10vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+<div id="envelopePage" class="center">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter" id="letter">💌</div>
+    </div>
+    <p class="clickText">click to open your letter</p>
+</div>
+
+<div id="mainPage" class="hidden">
+    <div class="hearts"></div>
+    <div class="card">
+        <div id="hbd"></div>
+        <h2>🤍🤍Tijanaa🤍🤍</h2>
+
+        <img src="tijana.jpg"
+             class="photo">
+        <p>
+            Happy bdayy to the most amazing person.<br>
+            You make my day brighter.<br>
+            I hope today is as special as you are.<br>
+            Thank you for always being here for me,<br>
+            I hope all your dreams come true!<br>
+        </p>
+        <p class="love">
+            love u endlessly 🤍
+        </p>
+    </div>
+</div>
+
+
+<audio id="birthdayMusic" src="birthday.mp3" preload="auto" loop></audio>
+
+<script>
+    const envelope = document.getElementById("envelope");
+    const flap = envelope.querySelector(".flap");
+    const letter = document.getElementById("letter");
+    const envelopePage = document.getElementById("envelopePage");
+    const mainPage = document.getElementById("mainPage");
+    const music = document.getElementById("birthdayMusic");
+
+    envelope.addEventListener("click", function () {
+        // flap opens
+        flap.style.transform = "rotateX(180deg)";
+        // letter slides out
+        letter.style.transform = "translateY(-60px)";
+
+        // play music
+        if (music.paused) {
+            music.currentTime = 0;
+            music.play().catch(e => console.log("Audio play failed:", e));
+        }
+
+
+        setTimeout(function () {
+            envelopePage.style.display = "none";
+            mainPage.style.display = "block";
+
+            for (let i = 0; i < 100; i++) {
+                let heart = document.createElement("span");
+                heart.innerHTML = "🤍";
+
+
+                heart.style.left = Math.random() * 100 + "vw";
+
+
+                heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+                let randomSize = 15 + Math.random() * 20;
+                heart.style.fontSize = randomSize + "px";
+
+                heart.style.animationDelay = (Math.random() * 5) + "s";
+
+                document.querySelector(".hearts").appendChild(heart);
+            }
+        }, 1000);
+    });
+</script>
+
+</body>
+</html>

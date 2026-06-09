@@ -1,0 +1,145 @@
+#open{
+    display: none;
+}
+
+body{
+        margin:0;
+        font-family: Arial;
+        background: linear-gradient(135deg,#ffb6d9,#ffd6ec);
+        height : 100vh;
+        overflow: hidden;}
+
+    .center{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height:100vh;
+    }
+    .letter{
+           position: absolute;
+           top: 40px;
+           left: 80px;
+           font-size: 40px;
+           z-index: 5;
+           transition: transform 0.6s ease;
+       }
+
+    .envelope{
+        width: 200px;
+        height: 120px;
+        background: #FFEFF1 ;
+        position:relative;
+        cursor: pointer;
+        border-radius: 10px;
+        perspective: 800px;
+    }
+    #hbd {
+        background-size: contain;
+        width: 100%;
+        height: 100px;
+        margin: 0 auto 10px auto;
+    }
+
+.photo {
+    width: 220px;
+    border-radius: 15px;
+    border: #ff4fa3 dotted 3px;
+    margin: 15px 0;
+    box-shadow: #ff2a8a 4px 3px;
+    display: inline-block;
+}
+
+    .flap{
+        position: absolute;
+        top:0;
+        width: 0;
+        height: 0;
+        border-left: 100px solid transparent;
+        border-right: 100px solid transparent;
+        border-top: 60px solid #dfe5e7;
+        transform-origin: top;
+        transition: transform 0.6s ease;
+        z-index: 3;
+
+    }
+
+
+
+
+
+#open:checked + .center .envelope .letter{
+    transform: translateY(-60px);}
+
+    .clickText{
+        margin-top: 30px;
+        color: #ff2a8a;
+        font-weight: bold;
+    }
+
+    .hidden{
+        display: none;
+    }
+    .card{
+        background: floralwhite;
+        padding: 40px;
+        border-radius: 20px;
+        width: 350px;
+        text-align: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        z-index:2;
+        border-left: #ff2a8a dotted 4px;
+        border-right: #ff2a8a dotted 4px ;
+    }
+
+    h1{
+        color: #ff4fa3;
+    }
+    h2{
+        color: deeppink;
+    }
+
+    .photo{
+        width: 220px;
+        border-radius:15px;
+        border: #ff4fa3 dotted 3px;
+        margin: 10px 0;
+        box-shadow: #ff2a8a 4px 3px ;
+
+    }
+
+    .love{
+        color: #ff4fa3;
+        font-weight: bold;
+    }
+
+    .hidden{
+        display: none;
+    }
+
+    #open:checked + .center .envelope .flap{
+        transform: rotateX(180deg);
+    }
+    .hearts span{
+        position: absolute;
+        color: #ffd6ec;
+        font-size: 25px;
+        animation: float linear infinite;
+    }
+
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh);
+        }
+        100% {
+            transform: translateY(-10vh);
+        }}
+
+
+
+
